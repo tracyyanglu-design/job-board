@@ -1,1 +1,277 @@
-{"updated":"","sources":[]}
+{
+ "updated": "2026-12-21T02:29+00:00",
+ "sources": [
+  {
+   "company": "Anthropic",
+   "ats": "greenhouse",
+   "slug": "anthropic",
+   "ok": true,
+   "postings": 724,
+   "design_roles": 6
+  },
+  {
+   "company": "OpenAI",
+   "ats": "ashby",
+   "slug": "openai",
+   "ok": true,
+   "postings": 904,
+   "design_roles": 5
+  },
+  {
+   "company": "Perplexity",
+   "ats": "ashby",
+   "slug": "perplexity",
+   "ok": true,
+   "postings": 152,
+   "design_roles": 5
+  },
+  {
+   "company": "Harvey",
+   "ats": "ashby",
+   "slug": "harvey",
+   "ok": true,
+   "postings": 317,
+   "design_roles": 12
+  },
+  {
+   "company": "Cohere",
+   "ats": "ashby",
+   "slug": "cohere",
+   "ok": true,
+   "postings": 135,
+   "design_roles": 0
+  },
+  {
+   "company": "ElevenLabs",
+   "ats": "ashby",
+   "slug": "elevenlabs",
+   "ok": true,
+   "postings": 87,
+   "design_roles": 0
+  },
+  {
+   "company": "Cursor",
+   "ats": "ashby",
+   "slug": "cursor",
+   "error": "HTTP 404 (check the slug)"
+  },
+  {
+   "company": "Replit",
+   "ats": "ashby",
+   "slug": "replit",
+   "ok": true,
+   "postings": 33,
+   "design_roles": 0
+  },
+  {
+   "company": "Notion",
+   "ats": "ashby",
+   "slug": "notion",
+   "ok": true,
+   "postings": 172,
+   "design_roles": 0
+  },
+  {
+   "company": "Linear",
+   "ats": "ashby",
+   "slug": "linear",
+   "ok": true,
+   "postings": 32,
+   "design_roles": 3
+  },
+  {
+   "company": "Ramp",
+   "ats": "ashby",
+   "slug": "ramp",
+   "ok": true,
+   "postings": 183,
+   "design_roles": 7
+  },
+  {
+   "company": "Vanta",
+   "ats": "ashby",
+   "slug": "vanta",
+   "ok": true,
+   "postings": 37,
+   "design_roles": 1
+  },
+  {
+   "company": "Supabase",
+   "ats": "ashby",
+   "slug": "supabase",
+   "ok": true,
+   "postings": 83,
+   "design_roles": 0
+  },
+  {
+   "company": "PostHog",
+   "ats": "ashby",
+   "slug": "posthog",
+   "ok": true,
+   "postings": 6,
+   "design_roles": 0
+  },
+  {
+   "company": "Runway",
+   "ats": "ashby",
+   "slug": "runway",
+   "ok": true,
+   "postings": 3,
+   "design_roles": 0
+  },
+  {
+   "company": "Cloaked",
+   "ats": "ashby",
+   "slug": "cloaked",
+   "ok": true,
+   "postings": 12,
+   "design_roles": 0
+  },
+  {
+   "company": "Stripe",
+   "ats": "greenhouse",
+   "slug": "stripe",
+   "ok": true,
+   "postings": 740,
+   "design_roles": 11
+  },
+  {
+   "company": "Figma",
+   "ats": "greenhouse",
+   "slug": "figma",
+   "ok": true,
+   "postings": 152,
+   "design_roles": 9
+  },
+  {
+   "company": "Reddit",
+   "ats": "greenhouse",
+   "slug": "reddit",
+   "ok": true,
+   "postings": 175,
+   "design_roles": 1
+  },
+  {
+   "company": "Pinterest",
+   "ats": "greenhouse",
+   "slug": "pinterest",
+   "ok": true,
+   "postings": 128,
+   "design_roles": 1
+  },
+  {
+   "company": "Discord",
+   "ats": "greenhouse",
+   "slug": "discord",
+   "ok": true,
+   "postings": 23,
+   "design_roles": 1
+  },
+  {
+   "company": "Airtable",
+   "ats": "greenhouse",
+   "slug": "airtable",
+   "ok": true,
+   "postings": 11,
+   "design_roles": 0
+  },
+  {
+   "company": "Asana",
+   "ats": "greenhouse",
+   "slug": "asana",
+   "ok": true,
+   "postings": 116,
+   "design_roles": 3
+  },
+  {
+   "company": "Gusto",
+   "ats": "greenhouse",
+   "slug": "gusto",
+   "ok": true,
+   "postings": 82,
+   "design_roles": 5
+  },
+  {
+   "company": "Intercom",
+   "ats": "greenhouse",
+   "slug": "intercom",
+   "ok": true,
+   "postings": 160,
+   "design_roles": 0
+  },
+  {
+   "company": "Duolingo",
+   "ats": "greenhouse",
+   "slug": "duolingo",
+   "ok": true,
+   "postings": 61,
+   "design_roles": 6
+  },
+  {
+   "company": "Datadog",
+   "ats": "greenhouse",
+   "slug": "datadog",
+   "ok": true,
+   "postings": 392,
+   "design_roles": 3
+  },
+  {
+   "company": "Coinbase",
+   "ats": "greenhouse",
+   "slug": "coinbase",
+   "ok": true,
+   "postings": 221,
+   "design_roles": 8
+  },
+  {
+   "company": "Robinhood",
+   "ats": "greenhouse",
+   "slug": "robinhood",
+   "ok": true,
+   "postings": 215,
+   "design_roles": 9
+  },
+  {
+   "company": "Brex",
+   "ats": "greenhouse",
+   "slug": "brex",
+   "ok": true,
+   "postings": 278,
+   "design_roles": 12
+  },
+  {
+   "company": "Grammarly",
+   "ats": "greenhouse",
+   "slug": "grammarly",
+   "error": "HTTP 404 (check the slug)"
+  },
+  {
+   "company": "Plaid",
+   "ats": "lever",
+   "slug": "plaid",
+   "error": "HTTP 404 (check the slug)"
+  },
+  {
+   "company": "Spotify",
+   "ats": "lever",
+   "slug": "spotify",
+   "ok": true,
+   "postings": 0,
+   "design_roles": 0
+  },
+  {
+   "company": "Attentive",
+   "ats": "lever",
+   "slug": "attentive",
+   "error": "HTTP 404 (check the slug)"
+  },
+  {
+   "company": "Palantir",
+   "ats": "lever",
+   "slug": "palantir",
+   "ok": true,
+   "postings": 315,
+   "design_roles": 6
+  }
+ ]
+}
