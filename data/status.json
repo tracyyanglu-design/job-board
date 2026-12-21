@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T02:29+00:00",
+ "updated": "2026-12-21T02:31+00:00",
  "sources": [
   {
    "company": "Anthropic",
@@ -7,7 +7,7 @@
    "slug": "anthropic",
    "ok": true,
    "postings": 724,
-   "design_roles": 6
+   "design_roles": 2
   },
   {
    "company": "OpenAI",
@@ -31,7 +31,7 @@
    "slug": "harvey",
    "ok": true,
    "postings": 317,
-   "design_roles": 12
+   "design_roles": 10
   },
   {
    "company": "Cohere",
@@ -48,12 +48,6 @@
    "ok": true,
    "postings": 87,
    "design_roles": 0
-  },
-  {
-   "company": "Cursor",
-   "ats": "ashby",
-   "slug": "cursor",
-   "error": "HTTP 404 (check the slug)"
   },
   {
    "company": "Replit",
@@ -85,7 +79,7 @@
    "slug": "ramp",
    "ok": true,
    "postings": 183,
-   "design_roles": 7
+   "design_roles": 4
   },
   {
    "company": "Vanta",
@@ -141,7 +135,7 @@
    "slug": "figma",
    "ok": true,
    "postings": 152,
-   "design_roles": 9
+   "design_roles": 7
   },
   {
    "company": "Reddit",
@@ -189,7 +183,7 @@
    "slug": "gusto",
    "ok": true,
    "postings": 82,
-   "design_roles": 5
+   "design_roles": 3
   },
   {
    "company": "Intercom",
@@ -205,7 +199,7 @@
    "slug": "duolingo",
    "ok": true,
    "postings": 61,
-   "design_roles": 6
+   "design_roles": 4
   },
   {
    "company": "Datadog",
@@ -237,33 +231,7 @@
    "slug": "brex",
    "ok": true,
    "postings": 278,
-   "design_roles": 12
-  },
-  {
-   "company": "Grammarly",
-   "ats": "greenhouse",
-   "slug": "grammarly",
-   "error": "HTTP 404 (check the slug)"
-  },
-  {
-   "company": "Plaid",
-   "ats": "lever",
-   "slug": "plaid",
-   "error": "HTTP 404 (check the slug)"
-  },
-  {
-   "company": "Spotify",
-   "ats": "lever",
-   "slug": "spotify",
-   "ok": true,
-   "postings": 0,
-   "design_roles": 0
-  },
-  {
-   "company": "Attentive",
-   "ats": "lever",
-   "slug": "attentive",
-   "error": "HTTP 404 (check the slug)"
+   "design_roles": 6
   },
   {
    "company": "Palantir",
