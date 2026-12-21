@@ -19,7 +19,7 @@ UA = "job-board-fetcher/1.0 (+https://github.com)"
 
 # Titles worth keeping, and titles to drop even if they say "design".
 KEEP = re.compile(r"\b(product|ux|ui|interaction|experience|visual|content|systems?|founding|staff|senior|lead|principal)\b.*\bdesign(er)?\b|\bdesigner\b|\bdesign (lead|manager|director)\b|\bhead of design\b|\bdesign systems?\b", re.I)
-DROP = re.compile(r"\b(graphic|brand|marketing|motion|industrial|hardware|interior|mechanical|chip|silicon|asic|circuit|instructional|game|level|sound|fashion|packaging|physical|analog|rf|pcb|verification)\b|\bintern(ship)?\b|engineer", re.I)
+DROP = re.compile(r"\b(graphic|brand|marketing|motion|industrial|hardware|interior|mechanical|chip|silicon|asic|circuit|instructional|game|level|sound|fashion|packaging|physical|analog|rf|pcb|verification)\b|\bintern(ship)?\b|engineer|recruit|product manage|policy|learning|curriculum|advocate|\bweb designer", re.I)
 
 NON_US = re.compile(r"london|dublin|paris|berlin|amsterdam|munich|zurich|stockholm|madrid|barcelona|lisbon|warsaw|toronto|vancouver|montreal|bangalore|bengaluru|hyderabad|mumbai|delhi|pune|chennai|singapore|tokyo|seoul|sydney|melbourne|tel aviv|são paulo|sao paulo|mexico|bogot|buenos aires|\buk\b|united kingdom|ireland|germany|france|india|canada|japan|australia|brazil|israel|emea|apac|latam|europe", re.I)
 
@@ -227,6 +227,20 @@ def main():
             row["error"] = f"{type(e).__name__}: {e}"[:200]
         status.append(row)
         time.sleep(0.3)
+    # One row per role: merge the same title at the same company posted in several cities.
+    merged = {}
+    for j in jobs:
+        key = (j["co"], j["title"].strip().lower())
+        if key in merged:
+            m = merged[key]
+            if j["loc"] and j["loc"] not in m["loc"]:
+                m["loc"] = m["loc"] + " / " + j["loc"]
+            order = ["Remote US", "DC area", "NYC", "SF Bay Area", "Other US"]
+            if order.index(j["where"]) < order.index(m["where"]):
+                m["where"] = j["where"]
+        else:
+            merged[key] = j
+    jobs = list(merged.values())
     jobs.sort(key=lambda j: j.get("posted") or "", reverse=True)
     stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
     (ROOT / "data").mkdir(exist_ok=True)
