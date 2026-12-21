@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T04:34+00:00",
+ "updated": "2026-12-21T05:02+00:00",
  "sources": [
   {
    "company": "Anthropic",
@@ -46,7 +46,7 @@
    "ats": "ashby",
    "slug": "elevenlabs",
    "ok": true,
-   "postings": 87,
+   "postings": 86,
    "design_roles": 0
   },
   {
@@ -102,7 +102,7 @@
    "ats": "ashby",
    "slug": "posthog",
    "ok": true,
-   "postings": 6,
+   "postings": 5,
    "design_roles": 0
   },
   {
@@ -222,7 +222,7 @@
    "ats": "greenhouse",
    "slug": "robinhood",
    "ok": true,
-   "postings": 215,
+   "postings": 214,
    "design_roles": 9
   },
   {
