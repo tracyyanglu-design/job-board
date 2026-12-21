@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job board</title>
+<meta name="description" content="A personal job board for product design roles: public postings from Ashby, Greenhouse and Lever, a fit score, an application board and a work-search record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Job board</h1>
+      <p class="sub" id="feedline">Loading jobs…</p>
+    </div>
+    <div class="wk" aria-label="Summary">
+      <div><b class="num" id="wkc">0/2</b><span>work-search contacts this week</span></div>
+      <div><b class="num" id="act">0</b><span>active applications</span></div>
+      <div><b class="num" id="top">0</b><span>new jobs scoring 75+</span></div>
+    </div>
+  </div>
+  <div class="bar">
+    <div role="tablist" class="tabs">
+      <button class="tab" role="tab" data-v="discover">Before you apply <span class="num" id="n-discover"></span><small>Jobs table, sorted by fit</small></button>
+      <button class="tab" role="tab" data-v="board">After you apply <span class="num" id="n-board"></span><small>Board by status</small></button>
+      <button class="tab" role="tab" data-v="record">Work-search record <span class="num" id="n-record"></span><small>Contacts by week, for VEC</small></button>
+    </div>
+    <div class="acts">
+      <button class="btn" id="addjob">Add a job</button>
+      <button class="btn ghost" id="more" aria-haspopup="true" aria-expanded="false">Backup and import</button>
+      <div class="menu" id="menu" hidden>
+        <button id="m-backup">Download backup</button>
+        <label class="as-btn">Restore from backup<input type="file" id="m-restore" accept=".json,application/json" hidden></label>
+        <button id="m-import">Import from Google Sheet</button>
+        <button id="m-sources">Job board sources</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<aside id="side">
+  <section class="fit" aria-labelledby="fith">
+    <h2 id="fith">Fit score</h2>
+    <p>Scored 0–100 from your resume and goals. Change a weight or keyword and every score updates.</p>
+    <div id="weights"></div>
+    <fieldset><legend>Your strength keywords (click to remove)</legend>
+      <div class="kw" id="kws"></div>
+      <div class="addkw"><input type="text" id="newkw" placeholder="Add keyword" aria-label="Add keyword"><button id="addkw">Add</button></div>
+    </fieldset>
+    <label class="w" for="floor">Salary floor<output id="floorO"></output></label>
+    <input type="range" id="floor" min="120" max="300" step="5">
+    <button class="btn ghost small" id="reset">Reset fit to defaults</button>
+  </section>
+  <div id="filters"></div>
+  <label class="fl" for="minsal">Minimum salary (top of range)</label>
+  <select id="minsal"><option value="0">Any, including not listed</option><option value="1">Listed salary only</option><option value="180">$180K+</option><option value="200">$200K+</option><option value="240">$240K+</option></select>
+  <label class="fl" for="age">Date posted</label>
+  <select id="age"><option value="9999">Any time</option><option value="3">Past 3 days</option><option value="7">Past week</option><option value="14">Past 2 weeks</option><option value="30" selected>Past month</option><option value="60">Past 2 months</option><option value="90">Past 3 months</option></select>
+  <button class="btn ghost small" id="clearf">Clear filters</button>
+</aside>
+
+<main>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search company, title, description" aria-label="Search">
+    <div class="pills" id="show" role="group" aria-label="Show"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="view"></div>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="dlg2" class="center" aria-labelledby="d2t"></dialog>
+
+<footer>Your statuses, notes and work-search contacts are saved in this browser only, not in the public repo. Download a backup now and then from "Backup and import".</footer>
+<script src="app.js"></script>
+</body>
+</html>
