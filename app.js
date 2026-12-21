@@ -48,7 +48,34 @@ const status = j => (S.track[j.id] || {}).status || '';
 /* ---------- ui state ---------- */
 let FEED = [], UPDATED = '', SRCSTAT = [];
 let view = ['discover', 'board', 'record'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'discover';
-const F = { level: new Set(), where: new Set(), dom: new Set(), size: new Set(), src: new Set() };
+const F = { ppl: new Set(), level: new Set(), where: new Set(), dom: new Set(), size: new Set(), src: new Set() };
+
+/* ---------- people you know (LinkedIn connections export, kept in this browser only) ---------- */
+const norm = c => String(c || '').toLowerCase().replace(/&/g, 'and').replace(/[.,'’()]/g, ' ')
+  .replace(/\b(inc|llc|ltd|corp|corporation|co|company|technologies|technology|labs|ai|hq|pbc|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
+const RECRUITER = /recruit|talent|sourc(er|ing)|people partner|hiring/i;
+function peopleAt(j) {
+  const k = norm(j.co); if (!k) return [];
+  return (S.conns || []).filter(c => { const n = norm(c.co); return n && (n === k || n.startsWith(k + ' ') || k.startsWith(n + ' ')); });
+}
+function know(j) {
+  const t = S.track[j.id] || {}, p = peopleAt(j);
+  return { p, rec: p.filter(c => RECRUITER.test(c.pos)), any: p.length > 0 || !!(t.people || '').trim() || !!t.knowPast };
+}
+const li = (kw, net) => `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(kw)}${net ? `&network=${encodeURIComponent(JSON.stringify(net))}` : ''}&origin=FACETED_SEARCH`;
+function parseCsv(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
 let show = 'new', sort = { k: 'fit', dir: 'desc' }, limit = 150;
 
 const all = () => FEED.concat(S.manual);
@@ -80,6 +107,7 @@ function filtered() {
     (!F.level.size || F.level.has(j.level)) && (!F.where.size || F.where.has(j.where)) &&
     (!F.dom.size || (j.dom || []).some(d => F.dom.has(d))) && (!F.size.size || F.size.has(j.size)) &&
     (!F.src.size || F.src.has(j.src)) &&
+    (!F.ppl.size || (k => (!F.ppl.has('Know someone there') || k.any) && (!F.ppl.has('Recruiter connection') || k.rec.length > 0))(know(j))) &&
     (ms === 0 || (j.sal && (ms === 1 || j.sal[1] >= ms))) &&
     (days(j.posted) <= age || j.manual) &&
     (!q || (j.co + ' ' + j.title + ' ' + (j.text || '') + ' ' + ((S.track[j.id] || {}).notes || '')).toLowerCase().includes(q)));
@@ -96,7 +124,7 @@ function discover() {
   const cols = [['fit', 'Fit'], ['title', 'Role'], ['where', 'Location'], ['sal', 'Salary'], ['size', 'Size'], ['posted', 'Posted'], ['src', 'Source']];
   return `<div class="scroll"><table class="stack"><thead><tr>${cols.map(([k, n]) => `<th><button data-sort="${k}" ${sort.k === k ? `data-dir="${sort.dir}"` : ''}>${n}</button></th>`).join('')}<th><span>Actions</span></th></tr></thead><tbody>${L.slice(0, limit).map(j => {
     const s = status(j), isNew = prevVisit && j.seen && j.seen > prevVisit;
-    return `<tr class="row ${s === 'Hidden' ? 'dim' : ''}" data-id="${esc(j.id)}" tabindex="0"><td><span class="sc ${cls(j.fit)}">${j.fit}</span></td><td><div class="t">${esc(j.title)}${isNew ? '<span class="new">New</span>' : ''}</div><div class="c">${esc(j.co)} · ${esc(j.level)}</div></td><td>${esc(j.where)}<div class="c">${esc((j.loc || '').slice(0, 60))}</div></td><td class="num">${sal(j)}</td><td>${esc(j.size || '—')}</td><td>${fmt(j.posted)}</td><td>${esc(j.src)}</td><td><div class="rb"><button class="ap" data-act="save" aria-pressed="${s === 'Saved'}">${s === 'Saved' ? 'Saved' : 'Save'}</button><button class="ap go" data-act="apply">Mark applied</button><button class="ap" data-act="hide">${s === 'Hidden' ? 'Unhide' : 'Hide'}</button></div></td></tr>`;
+    return `<tr class="row ${s === 'Hidden' ? 'dim' : ''}" data-id="${esc(j.id)}" tabindex="0"><td><span class="sc ${cls(j.fit)}">${j.fit}</span></td><td><div class="t">${esc(j.title)}${isNew ? '<span class="new">New</span>' : ''}</div><div class="c">${esc(j.co)} · ${esc(j.level)}${(k => k.any ? ` · <span class="who">${k.p.length ? `${k.p.length} connection${k.p.length > 1 ? 's' : ''}` : 'You know someone'}${k.rec.length ? ', incl. recruiter' : ''}</span>` : '')(know(j))}</div></td><td>${esc(j.where)}<div class="c">${esc((j.loc || '').slice(0, 60))}</div></td><td class="num">${sal(j)}</td><td>${esc(j.size || '—')}</td><td>${fmt(j.posted)}</td><td>${esc(j.src)}</td><td><div class="rb"><button class="ap" data-act="save" aria-pressed="${s === 'Saved'}">${s === 'Saved' ? 'Saved' : 'Save'}</button><button class="ap go" data-act="apply">Mark applied</button><button class="ap" data-act="hide">${s === 'Hidden' ? 'Unhide' : 'Hide'}</button></div></td></tr>`;
   }).join('')}</tbody></table></div>${L.length > limit ? `<button class="btn ghost more" id="showmore">Show ${Math.min(150, L.length - limit)} more</button>` : ''}`;
 }
 
@@ -154,7 +182,7 @@ function side() {
   $('floor').value = S.fit.floor; $('floorO').textContent = '$' + S.fit.floor + 'K';
 }
 function filters() {
-  const opts = { level: ['Level', LEVELS], where: ['Location', WHERE], dom: ['Domain', DOMAINS], size: ['Company size', SIZES], src: ['Source', SOURCES] };
+  const opts = { ppl: ['People', ['Know someone there', 'Recruiter connection']], level: ['Level', LEVELS], where: ['Location', WHERE], dom: ['Domain', DOMAINS], size: ['Company size', SIZES], src: ['Source', SOURCES] };
   $('filters').innerHTML = Object.entries(opts).map(([f, [n, o]]) => `<fieldset><legend>${n}</legend><div class="pills" data-f="${f}">${o.map(x => `<button class="pill" aria-pressed="${F[f].has(x)}" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div></fieldset>`).join('');
 }
 
@@ -174,6 +202,12 @@ function openJob(id, fromApply) {
   <div class="db">
    ${fromApply ? '<p class="msg">Marked applied. Add the office address and a contact below so your work-search record is complete.</p>' : ''}
    <section><h3>Fit score <span class="sc ${cls(f)}">${f}</span></h3><div class="brk">${Object.keys(S.fit.w).map(k => `<div><span>${LBL[k]}</span><i><s style="width:${Math.round(p.v[k] * 100)}%"></s></i><span class="num">×${S.fit.w[k]}</span></div>`).join('')}</div><p class="why" style="margin-top:8px">${p.hits.length ? `Matches <b>${p.hits.map(esc).join(', ')}</b>` : 'None of your strength keywords appear in this posting.'}</p></section>
+   <section class="vecbox"><h3>People at ${esc(j.co)}</h3>
+    ${(k => k.p.length ? `<ul class="ppl">${k.p.map(c => `<li>${safeUrl(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}, ${esc(c.pos || 'no title')}${RECRUITER.test(c.pos) ? ' <span class="who">Recruiter</span>' : ''}</li>`).join('')}</ul>` : `<p>${(S.conns || []).length ? 'None of your LinkedIn connections list this as their current company.' : 'Import your LinkedIn connections (Backup and import menu) to see who you know here.'}</p>`)(know(j))}
+    <div class="row2"><a class="btn ghost small" href="${li(j.co, ['F'])}" target="_blank" rel="noopener">Your connections</a><a class="btn ghost small" href="${li(j.co + ' recruiter', ['F', 'S'])}" target="_blank" rel="noopener">Recruiters</a><a class="btn ghost small" href="${li(j.co + ' design', ['S'])}" target="_blank" rel="noopener">2nd-degree designers</a></div>
+    <p>LinkedIn's search also matches people who used to work here. Check their profile dates for anyone who left in the past year.</p>
+    <div class="frm"><label class="full">People notes (who you know, referrals asked)<textarea id="f-people">${esc(t.people || '')}</textarea></label>
+    <label class="full chk"><input type="checkbox" id="f-past" ${t.knowPast ? 'checked' : ''}> I know someone who left in the past year</label></div></section>
    <section><h3>Tracker</h3><div class="frm">
     <label>Status<select id="f-status">${['', 'Saved', ...BOARD, 'Hidden'].map(s => `<option value="${s}" ${s === (t.status || '') ? 'selected' : ''}>${s || 'Not saved'}</option>`).join('')}</select></label>
     <label>Date applied<input type="date" id="f-applied" value="${esc(t.applied || '')}"></label>
@@ -190,7 +224,7 @@ function openJob(id, fromApply) {
   D.showModal();
   D.querySelector('#f-save').addEventListener('click', () => {
     const g = i => D.querySelector('#' + i).value.trim();
-    Object.assign(t, { status: g('f-status'), applied: g('f-applied'), notes: g('f-notes'), method: g('f-method'), pos: g('f-pos'), office: g('f-office'), contact: g('f-contact'), result: g('f-result') });
+    Object.assign(t, { status: g('f-status'), applied: g('f-applied'), notes: g('f-notes'), method: g('f-method'), pos: g('f-pos'), office: g('f-office'), contact: g('f-contact'), result: g('f-result'), people: g('f-people'), knowPast: D.querySelector('#f-past').checked });
     if (BOARD.includes(t.status) && !t.applied) t.applied = TODAY;
     save(); D.close(); render();
   });
@@ -273,6 +307,26 @@ function importSheet() {
   });
 }
 
+function connsDlg() {
+  const n = (S.conns || []).length;
+  D2.innerHTML = `<div class="dh"><button class="x" data-close aria-label="Close">×</button><h2 id="d2t">Import LinkedIn connections</h2><div class="c">${n ? `${n} connections imported${S.connsDate ? ` on ${fmt(S.connsDate)}` : ''}. Import a newer file any time to refresh.` : 'Lets the board show who you know at each company. The file stays in this browser.'}</div></div>
+  <div class="db"><ol class="steps"><li>On LinkedIn, open <a href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener">Settings → Data privacy → Get a copy of your data</a>.</li><li>Pick "Want something in particular?", tick <b>Connections</b>, and request the archive.</li><li>LinkedIn emails you a link, usually within 10 minutes. Download and unzip it.</li><li>Choose <b>Connections.csv</b> below.</li></ol>
+  <label class="btn">Choose Connections.csv<input type="file" id="c-file" accept=".csv,text/csv" hidden></label><p class="msg" id="c-msg"></p>
+  <p class="why">The export lists each connection's current company and title, not past jobs. For people who left recently, use the LinkedIn links on each job and the "left in the past year" box.</p></div>`;
+  D2.showModal();
+  D2.querySelector('#c-file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rows = parseCsv(await f.text());
+    const hi = rows.findIndex(r => r.some(c => /^first name$/i.test(c.trim())));
+    if (hi < 0) { D2.querySelector('#c-msg').textContent = "That doesn't look like LinkedIn's Connections.csv."; return; }
+    const h = rows[hi].map(c => c.trim().toLowerCase()), ix = n => h.indexOf(n);
+    S.conns = rows.slice(hi + 1).filter(r => r.length > 2).map(r => ({ name: `${r[ix('first name')] || ''} ${r[ix('last name')] || ''}`.trim(), url: r[ix('url')] || '', co: r[ix('company')] || '', pos: r[ix('position')] || '', on: r[ix('connected on')] || '' })).filter(c => c.name);
+    S.connsDate = TODAY; save(); render();
+    const hits = new Set(all().filter(j => peopleAt(j).length).map(j => j.co));
+    D2.querySelector('#c-msg').textContent = `Imported ${S.conns.length} connections. You know people at ${hits.size} of the companies on the board.`;
+  });
+}
+
 function sourcesDlg() {
   D2.innerHTML = `<div class="dh"><button class="x" data-close aria-label="Close">×</button><h2 id="d2t">Job board sources</h2><div class="c">Checked every morning. To add or fix a company, edit config/sources.json in the GitHub repo.</div></div>
   <div class="db"><div class="scroll"><table class="src-list"><thead><tr><th><span>Company</span></th><th><span>Board</span></th><th><span>Design roles</span></th></tr></thead><tbody>${SRCSTAT.map(s => `<tr><td>${esc(s.company)}</td><td>${esc(s.ats)}/${esc(s.slug)}</td><td>${s.error ? `<span class="err">${esc(s.error)}</span>` : `${esc(s.design_roles)} of ${esc(s.postings)}`}</td></tr>`).join('') || '<tr><td>No status yet.</td></tr>'}</tbody></table></div></div>`;
@@ -317,6 +371,7 @@ $('m-restore').addEventListener('change', async e => {
 });
 $('m-import').addEventListener('click', importSheet);
 $('m-sources').addEventListener('click', sourcesDlg);
+$('m-conns').addEventListener('click', connsDlg);
 
 const V = $('view');
 V.addEventListener('click', e => {
