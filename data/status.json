@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T17:41+00:00",
+ "updated": "2026-12-23T19:05+00:00",
  "sources": [
   {
    "company": "Anthropic",
    "ats": "greenhouse",
    "slug": "anthropic",
    "ok": true,
-   "postings": 737,
+   "postings": 735,
    "design_roles": 2
   },
   {
@@ -30,7 +30,7 @@
    "ats": "ashby",
    "slug": "harvey",
    "ok": true,
-   "postings": 319,
+   "postings": 323,
    "design_roles": 10
   },
   {
@@ -118,7 +118,7 @@
    "ats": "ashby",
    "slug": "cloaked",
    "ok": true,
-   "postings": 12,
+   "postings": 10,
    "design_roles": 0
   },
   {
@@ -126,7 +126,7 @@
    "ats": "greenhouse",
    "slug": "stripe",
    "ok": true,
-   "postings": 725,
+   "postings": 726,
    "design_roles": 11
   },
   {
@@ -222,7 +222,7 @@
    "ats": "greenhouse",
    "slug": "robinhood",
    "ok": true,
-   "postings": 217,
+   "postings": 216,
    "design_roles": 10
   },
   {
@@ -230,7 +230,7 @@
    "ats": "greenhouse",
    "slug": "brex",
    "ok": true,
-   "postings": 279,
+   "postings": 280,
    "design_roles": 6
   },
   {
