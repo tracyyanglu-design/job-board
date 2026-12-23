@@ -13,7 +13,11 @@ header{background:var(--stage);border-bottom:1px solid var(--line);padding:22px 
 .top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;max-width:1480px;margin:auto}
 h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 .sub{color:var(--mut);margin:6px 0 0;max-width:70ch;font-size:14px}
-.sub button{border:0;background:none;color:var(--vd);text-decoration:underline;padding:0}
+.sub button.link{border:0;background:none;color:var(--vd);text-decoration:underline;padding:0}
+#feedline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:none}
+.last{color:var(--ink);font-size:15px}.last b{color:var(--vd)}
+.rstate{font-size:13px}
+.btn:disabled{opacity:.6;cursor:default}
 .wk{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .wk div{display:grid}
 .wk b{font-size:28px;line-height:1;color:var(--vd)}

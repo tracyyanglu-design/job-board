@@ -394,17 +394,83 @@ V.addEventListener('dragover', e => { const c = e.target.closest('.col'); if (c)
 V.addEventListener('dragleave', e => { const c = e.target.closest('.col'); if (c && !c.contains(e.relatedTarget)) c.classList.remove('over'); });
 V.addEventListener('drop', e => { const c = e.target.closest('.col'); if (!c) return; e.preventDefault(); const t = tr(e.dataTransfer.getData('text/plain')); t.status = c.dataset.s; if (c.dataset.s === 'Rejected' && !t.result) t.result = 'Rejected'; save(); render(); });
 
+/* ---------- refresh ---------- */
+const REPO = 'tracyyanglu-design/job-board', WF = 'update.yml';
+const RUNS_PAGE = `https://github.com/${REPO}/actions/workflows/${WF}`;
+const tok = { get: () => { try { return localStorage.getItem('jobboard.gh') || ''; } catch (e) { return ''; } }, set: v => { try { v ? localStorage.setItem('jobboard.gh', v) : localStorage.removeItem('jobboard.gh'); } catch (e) { } } };
+let polling = null, pollStart = 0;
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 6e4);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 60 * 24 ? `${Math.round(m / 60)} hour${Math.round(m / 60) > 1 ? 's' : ''} ago` : `${Math.round(m / 1440)} day${Math.round(m / 1440) > 1 ? 's' : ''} ago`;
+}
+function feedline(state) {
+  const bad = SRCSTAT.filter(s => s.error).length;
+  const when = UPDATED ? new Date(UPDATED).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  $('feedline').innerHTML = `<span class="last">Last refreshed <b>${UPDATED ? esc(ago(UPDATED)) : 'never'}</b>${when ? ` (${esc(when)})` : ''}</span>
+    <button class="btn small" id="refresh" ${state ? 'disabled' : ''}>${state ? 'Refreshing…' : 'Refresh now'}</button>
+    <span class="rstate">${state ? esc(state) : `${FEED.length} design roles from ${SRCSTAT.length - bad} company job boards. Refreshes on its own once a day.`}</span>
+    ${bad && !state ? `<button class="link" id="badsrc">${bad} board${bad > 1 ? 's' : ''} couldn't be read</button>` : ''}`;
+  $('badsrc')?.addEventListener('click', sourcesDlg);
+  $('refresh').addEventListener('click', refresh);
+}
+function load(bust) {
+  const q = bust ? '?t=' + Date.now() : '';
+  return Promise.all([
+    fetch('data/jobs.json' + q, { cache: 'no-cache' }).then(r => r.ok ? r.json() : { jobs: [] }),
+    fetch('data/status.json' + q, { cache: 'no-cache' }).then(r => r.ok ? r.json() : { sources: [] }).catch(() => ({ sources: [] })),
+  ]).then(([d, st]) => { FEED = d.jobs || []; UPDATED = d.updated || ''; SRCSTAT = st.sources || []; feedline(); render(); });
+}
+async function latestRun() {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF}/runs?per_page=1`, { cache: 'no-store' });
+  if (!r.ok) throw new Error('GitHub ' + r.status);
+  return (await r.json()).workflow_runs?.[0];
+}
+function watch(since) {
+  clearInterval(polling); pollStart = Date.now();
+  feedline('Getting the latest jobs. This takes about 2 minutes; you can keep working.');
+  const tick = async () => {
+    try {
+      const run = await latestRun();
+      if (run && run.status === 'completed' && new Date(run.created_at) >= since) {
+        clearInterval(polling);
+        if (run.conclusion === 'success') {
+          const before = UPDATED;
+          setTimeout(() => load(true).then(() => { if (UPDATED === before) feedline('Done. The new list can take a few more minutes to appear; reload the page if it hasn\'t changed.'); }), 15000);
+        } else feedline(); 
+        if (run.conclusion !== 'success') $('feedline').insertAdjacentHTML('beforeend', ` <a href="${esc(run.html_url)}" target="_blank" rel="noopener">The refresh failed. See what happened</a>`);
+      }
+    } catch (e) { }
+    if (Date.now() - pollStart > 8 * 6e4) { clearInterval(polling); feedline(); }
+  };
+  polling = setInterval(tick, 15000); setTimeout(tick, 5000);
+}
+async function refresh() {
+  const t = tok.get();
+  if (!t) return tokenDlg();
+  const since = new Date(Date.now() - 60000);
+  feedline('Starting…');
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF}/dispatches`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' }, body: JSON.stringify({ ref: 'main' }) }).catch(() => null);
+  if (r && r.status === 204) return watch(since);
+  feedline();
+  if (r && (r.status === 401 || r.status === 403 || r.status === 404)) { tok.set(''); tokenDlg('That GitHub token didn\'t work (it may have expired). Make a new one below.'); }
+  else $('feedline').insertAdjacentHTML('beforeend', ' <span class="err">Couldn\'t reach GitHub. Try again in a minute.</span>');
+}
+function tokenDlg(err) {
+  D2.innerHTML = `<div class="dh"><button class="x" data-close aria-label="Close">×</button><h2 id="d2t">Turn on the Refresh button</h2><div class="c">One-time setup. The refresh runs on GitHub, so the button needs a key that can start it. The key stays in this browser and is never in your backups.</div></div>
+  <div class="db">${err ? `<p class="err">${esc(err)}</p>` : ''}
+  <ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li><li>Name it "Job board refresh" and pick an expiration (1 year is fine).</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b> → <b>job-board</b>.</li><li>Under <b>Permissions → Repository permissions</b>, set <b>Actions</b> to <b>Read and write</b>. Leave everything else as is.</li><li>Click <b>Generate token</b>, copy it, and paste it here.</li></ol>
+  <div class="frm"><label class="full">Token<input type="text" id="t-val" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label></div>
+  <div class="row2"><button class="btn" id="t-save">Save and refresh</button><a class="btn ghost" href="${RUNS_PAGE}" target="_blank" rel="noopener">Or run it on GitHub instead</a></div>
+  <p class="why">On GitHub, click "Run workflow", then come back here. This page notices the refresh and updates on its own.</p></div>`;
+  D2.showModal();
+  D2.querySelector('#t-save').addEventListener('click', () => { const v = D2.querySelector('#t-val').value.trim(); if (!v) return; tok.set(v); D2.close(); refresh(); });
+  D2.querySelector('a[href="' + RUNS_PAGE + '"]').addEventListener('click', () => { D2.close(); watch(new Date(Date.now() - 60000)); });
+}
+
 /* ---------- load ---------- */
 side(); filters(); render();
-Promise.all([
-  fetch('data/jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { jobs: [] }),
-  fetch('data/status.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { sources: [] }).catch(() => ({ sources: [] })),
-]).then(([d, st]) => {
-  FEED = d.jobs || []; UPDATED = d.updated || ''; SRCSTAT = st.sources || [];
-  const bad = SRCSTAT.filter(s => s.error).length;
-  const when = UPDATED ? new Date(UPDATED).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'never';
-  $('feedline').innerHTML = `${FEED.length} design roles from ${SRCSTAT.length - bad} company job boards, updated ${esc(when)}. ${bad ? `<button id="badsrc">${bad} board${bad > 1 ? 's' : ''} couldn't be read</button>` : ''}`;
-  $('badsrc')?.addEventListener('click', sourcesDlg);
-  render();
+load().then(async () => {
+  try { const run = await latestRun(); if (run && run.status !== 'completed') watch(new Date(run.created_at)); } catch (e) { }
 }).catch(() => { $('feedline').textContent = 'Could not load the job feed. Jobs you added yourself still show.'; });
+setInterval(() => { const b = $('feedline').querySelector('.last b'); if (b && UPDATED) b.textContent = ago(UPDATED); }, 60000);
 }
