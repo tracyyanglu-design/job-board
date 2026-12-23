@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-22T17:49+00:00",
+ "updated": "2026-12-23T17:41+00:00",
  "sources": [
   {
    "company": "Anthropic",
    "ats": "greenhouse",
    "slug": "anthropic",
    "ok": true,
-   "postings": 729,
+   "postings": 737,
    "design_roles": 2
   },
   {
@@ -14,7 +14,7 @@
    "ats": "ashby",
    "slug": "openai",
    "ok": true,
-   "postings": 893,
+   "postings": 888,
    "design_roles": 4
   },
   {
@@ -22,7 +22,7 @@
    "ats": "ashby",
    "slug": "perplexity",
    "ok": true,
-   "postings": 151,
+   "postings": 150,
    "design_roles": 5
   },
   {
@@ -30,7 +30,7 @@
    "ats": "ashby",
    "slug": "harvey",
    "ok": true,
-   "postings": 316,
+   "postings": 319,
    "design_roles": 10
   },
   {
@@ -38,7 +38,7 @@
    "ats": "ashby",
    "slug": "cohere",
    "ok": true,
-   "postings": 139,
+   "postings": 140,
    "design_roles": 0
   },
   {
@@ -46,7 +46,7 @@
    "ats": "ashby",
    "slug": "elevenlabs",
    "ok": true,
-   "postings": 79,
+   "postings": 74,
    "design_roles": 0
   },
   {
@@ -54,7 +54,7 @@
    "ats": "ashby",
    "slug": "replit",
    "ok": true,
-   "postings": 33,
+   "postings": 31,
    "design_roles": 0
   },
   {
@@ -62,7 +62,7 @@
    "ats": "ashby",
    "slug": "notion",
    "ok": true,
-   "postings": 176,
+   "postings": 174,
    "design_roles": 0
   },
   {
@@ -70,7 +70,7 @@
    "ats": "ashby",
    "slug": "linear",
    "ok": true,
-   "postings": 33,
+   "postings": 32,
    "design_roles": 3
   },
   {
@@ -86,7 +86,7 @@
    "ats": "ashby",
    "slug": "vanta",
    "ok": true,
-   "postings": 38,
+   "postings": 39,
    "design_roles": 1
   },
   {
@@ -94,7 +94,7 @@
    "ats": "ashby",
    "slug": "supabase",
    "ok": true,
-   "postings": 84,
+   "postings": 78,
    "design_roles": 1
   },
   {
@@ -126,7 +126,7 @@
    "ats": "greenhouse",
    "slug": "stripe",
    "ok": true,
-   "postings": 731,
+   "postings": 725,
    "design_roles": 11
   },
   {
@@ -142,7 +142,7 @@
    "ats": "greenhouse",
    "slug": "reddit",
    "ok": true,
-   "postings": 172,
+   "postings": 170,
    "design_roles": 1
   },
   {
@@ -150,7 +150,7 @@
    "ats": "greenhouse",
    "slug": "pinterest",
    "ok": true,
-   "postings": 125,
+   "postings": 130,
    "design_roles": 1
   },
   {
@@ -158,7 +158,7 @@
    "ats": "greenhouse",
    "slug": "discord",
    "ok": true,
-   "postings": 24,
+   "postings": 27,
    "design_roles": 1
   },
   {
@@ -174,7 +174,7 @@
    "ats": "greenhouse",
    "slug": "asana",
    "ok": true,
-   "postings": 114,
+   "postings": 113,
    "design_roles": 3
   },
   {
@@ -182,7 +182,7 @@
    "ats": "greenhouse",
    "slug": "gusto",
    "ok": true,
-   "postings": 82,
+   "postings": 83,
    "design_roles": 2
   },
   {
@@ -190,7 +190,7 @@
    "ats": "greenhouse",
    "slug": "intercom",
    "ok": true,
-   "postings": 159,
+   "postings": 164,
    "design_roles": 0
   },
   {
@@ -206,7 +206,7 @@
    "ats": "greenhouse",
    "slug": "datadog",
    "ok": true,
-   "postings": 393,
+   "postings": 380,
    "design_roles": 4
   },
   {
@@ -214,7 +214,7 @@
    "ats": "greenhouse",
    "slug": "coinbase",
    "ok": true,
-   "postings": 220,
+   "postings": 218,
    "design_roles": 8
   },
   {
@@ -230,7 +230,7 @@
    "ats": "greenhouse",
    "slug": "brex",
    "ok": true,
-   "postings": 283,
+   "postings": 279,
    "design_roles": 6
   },
   {
