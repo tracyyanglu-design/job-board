@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:30+00:00",
+ "updated": "2026-12-25T17:29+00:00",
  "sources": [
   {
    "company": "Anthropic",
@@ -14,7 +14,7 @@
    "ats": "ashby",
    "slug": "openai",
    "ok": true,
-   "postings": 884,
+   "postings": 878,
    "design_roles": 4
   },
   {
@@ -38,7 +38,7 @@
    "ats": "ashby",
    "slug": "cohere",
    "ok": true,
-   "postings": 139,
+   "postings": 141,
    "design_roles": 0
   },
   {
@@ -46,7 +46,7 @@
    "ats": "ashby",
    "slug": "elevenlabs",
    "ok": true,
-   "postings": 69,
+   "postings": 66,
    "design_roles": 0
   },
   {
@@ -86,7 +86,7 @@
    "ats": "ashby",
    "slug": "vanta",
    "ok": true,
-   "postings": 39,
+   "postings": 37,
    "design_roles": 1
   },
   {
@@ -126,7 +126,7 @@
    "ats": "greenhouse",
    "slug": "stripe",
    "ok": true,
-   "postings": 724,
+   "postings": 721,
    "design_roles": 11
   },
   {
@@ -150,7 +150,7 @@
    "ats": "greenhouse",
    "slug": "pinterest",
    "ok": true,
-   "postings": 134,
+   "postings": 136,
    "design_roles": 1
   },
   {
@@ -174,7 +174,7 @@
    "ats": "greenhouse",
    "slug": "asana",
    "ok": true,
-   "postings": 118,
+   "postings": 117,
    "design_roles": 3
   },
   {
@@ -190,7 +190,7 @@
    "ats": "greenhouse",
    "slug": "intercom",
    "ok": true,
-   "postings": 169,
+   "postings": 168,
    "design_roles": 0
   },
   {
@@ -206,7 +206,7 @@
    "ats": "greenhouse",
    "slug": "datadog",
    "ok": true,
-   "postings": 378,
+   "postings": 375,
    "design_roles": 4
   },
   {
@@ -230,7 +230,7 @@
    "ats": "greenhouse",
    "slug": "brex",
    "ok": true,
-   "postings": 282,
+   "postings": 283,
    "design_roles": 6
   },
   {
