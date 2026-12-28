@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:18+00:00",
+ "updated": "2026-12-28T21:31+00:00",
  "sources": [
   {
    "company": "Anthropic",
@@ -46,7 +46,7 @@
    "ats": "ashby",
    "slug": "elevenlabs",
    "ok": true,
-   "postings": 63,
+   "postings": 65,
    "design_roles": 0
   },
   {
