@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28T16:56+00:00",
+ "updated": "2026-12-28T21:18+00:00",
  "sources": [
   {
    "company": "Anthropic",
    "ats": "greenhouse",
    "slug": "anthropic",
    "ok": true,
-   "postings": 737,
+   "postings": 738,
    "design_roles": 2
   },
   {
@@ -14,7 +14,7 @@
    "ats": "ashby",
    "slug": "openai",
    "ok": true,
-   "postings": 877,
+   "postings": 875,
    "design_roles": 4
   },
   {
@@ -30,7 +30,7 @@
    "ats": "ashby",
    "slug": "harvey",
    "ok": true,
-   "postings": 325,
+   "postings": 323,
    "design_roles": 10
   },
   {
@@ -70,7 +70,7 @@
    "ats": "ashby",
    "slug": "linear",
    "ok": true,
-   "postings": 30,
+   "postings": 31,
    "design_roles": 3
   },
   {
@@ -126,7 +126,7 @@
    "ats": "greenhouse",
    "slug": "stripe",
    "ok": true,
-   "postings": 721,
+   "postings": 722,
    "design_roles": 11
   },
   {
@@ -142,7 +142,7 @@
    "ats": "greenhouse",
    "slug": "reddit",
    "ok": true,
-   "postings": 171,
+   "postings": 167,
    "design_roles": 1
   },
   {
@@ -182,7 +182,7 @@
    "ats": "greenhouse",
    "slug": "gusto",
    "ok": true,
-   "postings": 87,
+   "postings": 86,
    "design_roles": 2
   },
   {
@@ -206,7 +206,7 @@
    "ats": "greenhouse",
    "slug": "datadog",
    "ok": true,
-   "postings": 375,
+   "postings": 374,
    "design_roles": 3
   },
   {
@@ -214,7 +214,7 @@
    "ats": "greenhouse",
    "slug": "coinbase",
    "ok": true,
-   "postings": 214,
+   "postings": 213,
    "design_roles": 7
   },
   {
@@ -222,7 +222,7 @@
    "ats": "greenhouse",
    "slug": "robinhood",
    "ok": true,
-   "postings": 217,
+   "postings": 214,
    "design_roles": 10
   },
   {
