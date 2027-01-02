@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T18:41+00:00",
+ "updated": "2027-01-02T17:14+00:00",
  "sources": [
   {
    "company": "Anthropic",
    "ats": "greenhouse",
    "slug": "anthropic",
    "ok": true,
-   "postings": 736,
+   "postings": 737,
    "design_roles": 2
   },
   {
@@ -126,7 +126,7 @@
    "ats": "greenhouse",
    "slug": "stripe",
    "ok": true,
-   "postings": 717,
+   "postings": 716,
    "design_roles": 11
   },
   {
@@ -150,7 +150,7 @@
    "ats": "greenhouse",
    "slug": "pinterest",
    "ok": true,
-   "postings": 136,
+   "postings": 135,
    "design_roles": 1
   },
   {
@@ -206,7 +206,7 @@
    "ats": "greenhouse",
    "slug": "datadog",
    "ok": true,
-   "postings": 373,
+   "postings": 378,
    "design_roles": 3
   },
   {
@@ -214,7 +214,7 @@
    "ats": "greenhouse",
    "slug": "coinbase",
    "ok": true,
-   "postings": 211,
+   "postings": 210,
    "design_roles": 7
   },
   {
@@ -222,7 +222,7 @@
    "ats": "greenhouse",
    "slug": "robinhood",
    "ok": true,
-   "postings": 200,
+   "postings": 201,
    "design_roles": 10
   },
   {
